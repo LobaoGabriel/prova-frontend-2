@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mensagens</title>
+
+  <script src="js/jquery-3.6.4.min.js"></script>
+  <script src="js/api.js"></script>
+
+<style>
+
+body{
+  background-color: #EBEBEB;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container{
+  width: 90%;
+  margin: 50px auto;
+}
+
+h1{
+  color: #1A3243;
+  margin-bottom: 20px;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+thead{
+  background-color: #21272B;
+  color: white;
+}
+
+th, td{
+  padding: 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+tbody tr:nth-child(even){
+  background-color: #f2f2f2;
+}
+
+tbody tr:hover{
+  background-color: #d9f4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Mensagens Recebidas</h1>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Mensagem</th>
+      </tr>
+    </thead>
+
+    <tbody id="tabelaMensagens">
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+  var mensagens = obterMensagens();
+
+  $.each(mensagens, function(indice, msg){
+
+    var linha = `
+      <tr>
+        <td>${indice + 1}</td>
+        <td>${msg.nome}</td>
+        <td>${msg.email}</td>
+        <td>${msg.mensagem}</td>
+      </tr>
+    `;
+
+    $("#tabelaMensagens").append(linha);
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
